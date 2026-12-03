@@ -1,0 +1,11 @@
+FISHIDA Hafta 3 - Bilgisayar - ogrenci dosyalari
+Bu klasorun icerigini reponuzda hafta3/ altina kopyalayin.
+
+gorev1/  tel_ornek.csv (ornek $TEL kaydi, 1 Hz; alan sirasi ORNEK), tel_ozet.py (baslangic)
+gorev2/  goruntuler/*.jpg (4 test goruntusu, 1920x1080), kirmizi_hedef.py (baslangic)
+gorev3/  kare_surucu.py, poz_kaydedici.py -> ~/ros2_ws/src/fishida_egitim/fishida_egitim/ icine
+gorev4/  pd_kontrol.py + pd_test.py (once ROS'suz test), waypoint_pd.py -> pakete
+gorev5/  BU PAKETTE YOK. Gorev 2'yi bitirince kaptandan alin (ariza gorevi, hedef_bozuk.py).
+
+Gorev 1, 2, 5: sanal ortam (venv) acik.  Gorev 3, 4: venv KAPALI, source /opt/ros/humble/setup.bash
+Bir gorevde 1 saatten fazla takilirsaniz durun: hatayi notlar.md'ye yazin, sonraki goreve gecin.
