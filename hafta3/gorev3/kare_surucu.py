@@ -17,8 +17,8 @@ class KareSurucu(Node):
         self.declare_parameter('donus_hizi', 1.0)   # rad/s
         # TODO 1: /turtle1/cmd_vel topic'ine Twist yayinlayan bir publisher olusturun (kuyruk 10).
         self.pub = self.create_publisher(Twist, '/turtle1/cmd_vel', 10)
-        self.dt = 0.1    
-        self.timer=self.create_timer(self.dt,self.adim)                           # 10 Hz
+        self.dt = 0.1                               # 10 Hz
+        self.timer = self.create_timer(self.dt, self.adim)
         # TODO 2: her self.dt saniyede self.adim'i cagiran bir timer olusturun.
         self.asama = 'ileri'                        # 'ileri' ya da 'don'
         self.gecen = 0.0                            # bu asamada gecen sure (s)
@@ -34,7 +34,7 @@ class KareSurucu(Node):
         #  - 'ileri' asamasinda kenar / hiz saniye boyunca msg.linear.x = hiz
         #  - 'don' asamasinda (pi/2) / donus_hizi saniye boyunca msg.angular.z = donus_hizi
         #  - asama bitince self.gecen = 0 yapin, asamayi degistirin, donus bitince kenar_no += 1
-        if self.kenar_no>4:
+        if self.kenar_no >= 4:
             self.pub.publish(Twist())
             return
         if self.asama=='ileri':
