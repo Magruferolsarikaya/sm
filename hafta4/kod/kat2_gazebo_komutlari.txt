@@ -1,0 +1,35 @@
+# FISHIDA Hafta 4 - Kat 2 (ek): Gazebo Harmonic + ardupilot_gazebo + SITL_Models
+# Kaynak: ardupilot.org/dev/docs/sitl-with-gazebo.html, github.com/ArduPilot/ardupilot_gazebo,
+# gazebosim.org/docs/harmonic/install_ubuntu, SITL_Models/Gazebo/docs (WildThumper.md, BlueBoat.md).
+# Bu komutlar FISHIDA tarafından DENENMEDİ; belgelerden derlendi.
+
+# Gazebo Harmonic (gazebosim.org, Ubuntu 22.04)
+sudo apt-get install curl lsb-release gnupg
+sudo curl https://packages.osrfoundation.org/gazebo.gpg --output /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] \
+  https://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" \
+  | sudo tee /etc/apt/sources.list.d/gazebo-stable.list > /dev/null
+sudo apt-get update && sudo apt-get install gz-harmonic
+gz sim -v4 -r shapes.sdf                       # deneme
+# ardupilot_gazebo eklentisi
+sudo apt install libgz-sim8-dev rapidjson-dev libopencv-dev libgstreamer1.0-dev \
+  libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-bad gstreamer1.0-libav gstreamer1.0-gl
+mkdir -p ~/gz_ws/src && cd ~/gz_ws/src
+git clone https://github.com/ArduPilot/ardupilot_gazebo
+export GZ_VERSION=harmonic
+cd ardupilot_gazebo && mkdir build && cd build
+cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo && make -j4
+cd ~ && git clone https://github.com/ArduPilot/SITL_Models
+# ~/.bashrc sonuna:
+export GZ_SIM_SYSTEM_PLUGIN_PATH=$HOME/gz_ws/src/ardupilot_gazebo/build:$GZ_SIM_SYSTEM_PLUGIN_PATH
+export GZ_SIM_RESOURCE_PATH=$HOME/gz_ws/src/ardupilot_gazebo/models:$HOME/gz_ws/src/ardupilot_gazebo/worlds:\
+$HOME/SITL_Models/Gazebo/models:$HOME/SITL_Models/Gazebo/worlds:$GZ_SIM_RESOURCE_PATH
+# Çalıştırma: önce Gazebo, sonra SITL (iki terminal)
+gz sim -v4 -r wildthumper_runway.sdf
+sim_vehicle.py -v Rover -f rover-skid --model JSON --console --map --out=udp:127.0.0.1:14551
+
+# BlueBoat (isteğe bağlı, asv_wave_sim gerekir, belgeleri Garden hedefliyor):
+# waves.sdf içine <include><uri>model://blueboat</uri></include> ekleyip:
+# gz sim -v4 -r waves.sdf
+# sim_vehicle.py -v Rover -f rover-skid --model JSON --console --map --custom-location='51.566151,-4.034345,10.0,-135'
+# Belgedeki parametreler: CRUISE_SPEED 2.0, CRUISE_THROTTLE 50.0, FRAME_CLASS 2.0, WP_SPEED 2.0
